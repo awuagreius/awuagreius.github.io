@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AWUAGREIUS (Rei) &#8226; 音源ダウンロード</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #c9d6e8;
+    background-image:
+      radial-gradient(#a9b8d0 1.2px, transparent 1.2px),
+      repeating-linear-gradient(transparent, transparent 19px, #b7c6de 20px);
+    background-size: 20px 20px, 20px 20px;
+    color: #000;
+    font-family: "MS PGothic", "MS Gothic", "ヒラギノ角ゴ Pro W3", "Osaka", "MS UI Gothic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  a { color: #0000ee; text-decoration: underline; }
+  a:visited { color: #551a8b; }
+  a img { border: 0; }
+
+  #window {
+    width: 780px;
+    margin: 22px auto 0 auto;
+    background: #fff;
+    border: 4px outset #c0c0c0;
+    box-shadow: 6px 6px 0 #9aa7b8;
+    padding: 3px;
+    position: relative;
+  }
+  #window.inner {
+    border: 2px inset #fff;
+    padding: 18px 22px 26px 22px;
+  }
+
+  #lang {
+    position: absolute; top: 8px; right: 12px; font-size: 12px;
+    text-align: right;
+  }
+  #lang a { color: #a00; font-weight: bold; text-decoration: none; border: 1px solid #a00; padding: 1px 5px; }
+  #lang a:hover { background: #a00; color: #fff; }
+
+  #banner {
+    background: #004080;
+    color: #fff;
+    padding: 16px 20px;
+    border-bottom: 4px double #fff;
+    text-align: center;
+  }
+  #banner h1 {
+    margin: 0; font-size: 26px; letter-spacing: 3px; font-weight: bold;
+    text-shadow: 1px 1px 0 #000;
+  }
+  #banner .sub {
+    margin-top: 8px; font-size: 13px; color: #cfdff0;
+  }
+
+  .new { color: #a00; font-weight: bold; font-size: 12px; margin-left: 6px; }
+
+  .marquee-wrap {
+    background: #ffeedd;
+    border: 2px outset #f5e8c0;
+    margin: 12px 0 10px 0;
+    overflow: hidden;
+  }
+  marquee { font-size: 13px; color: #800000; padding: 5px 0; letter-spacing: 1px; }
+
+  #nav {
+    margin: 10px 0 16px 0;
+    text-align: center;
+    border: 1px solid #999;
+    background: #e8e8e8;
+    padding: 6px 0;
+  }
+  #nav button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    background: #e0e0e0;
+    border: 2px outset #c0c0c0;
+    color: #000;
+    padding: 5px 16px;
+    margin: 0 5px;
+    cursor: pointer;
+  }
+  #nav button:active { border-style: inset; }
+
+  section { margin-bottom: 24px; }
+  h2 {
+    font-size: 17px; border-bottom: 3px double #000080;
+    color: #000080; padding-bottom: 3px; margin: 0 0 12px 0;
+    letter-spacing: 1px;
+  }
+  h3 { font-size: 14px; margin: 16px 0 7px 0; color: #000; border-left: 4px solid #000080; padding-left: 6px; }
+  p { margin: 7px 0; }
+  ul { margin: 7px 0 7px 24px; padding: 0; }
+  li { margin: 4px 0; }
+
+  .box {
+    border: 2px outset #c0c0c0;
+    background: #f8f8f8;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .box:active { border-style: inset; }
+
+  .dlbtn {
+    display: inline-block;
+    font-family: inherit; font-size: 17px; font-weight: bold;
+    background: #e0e0e0; border: 3px outset #c0c0c0; color: #000;
+    padding: 12px 30px; margin: 10px 0; cursor: pointer;
+    text-decoration: none;
+  }
+  .dlbtn:active { border-style: inset; padding-top: 15px; padding-bottom: 9px; }
+
+  table.spec { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  table.spec td {
+    border: 1px solid #666; padding: 5px 9px; font-size: 14px;
+  }
+  table.spec td.k { background: #e8e8e8; font-weight: bold; width: 30%; white-space: nowrap; vertical-align: top; }
+
+  .portrait-wrap { float: right; margin: 0 0 14px 16px; border: 2px outset #c0c0c0; background: #fff; padding: 5px; text-align: center; }
+  .portrait-wrap img { display: block; max-width: 200px; border: 1px solid #999; margin-bottom: 4px; }
+  .cap { font-size: 11px; margin-top: 4px; color: #333; }
+
+  .badge { font-size: 11px; font-weight: bold; color: #a00; margin-left: 6px; }
+  .uc {
+    display: inline-block; border: 2px dashed #a00; color: #a00;
+    padding: 2px 8px; font-size: 12px; font-weight: bold; margin-left: 8px;
+    animation: blink 1.2s infinite alternate;
+  }
+  @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+
+  table.history { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  table.history td { border: 1px solid #999; padding: 5px 10px; }
+  table.history td.date { background: #f0f0f0; font-weight: bold; width: 22%; white-space: nowrap; }
+
+  .faq-q { font-weight: bold; color: #000080; margin-top: 10px; }
+  .faq-a { margin-left: 20px; margin-bottom: 8px; }
+
+  .links-row { text-align: center; margin: 12px 0; }
+  .banner88 { border: 1px solid #999; margin: 4px; display: inline-block; vertical-align: top; }
+  .banner88 img { display: block; }
+
+  #footer {
+    margin-top: 28px; padding-top: 12px;
+    border-top: 2px solid #000; font-size: 11px; color: #333; text-align: center;
+  }
+  .bestview { font-size: 10px; color: #666; margin-top: 6px; }
+
+  @media (max-width: 800px) {
+    #window { width: 96%; margin: 12px auto; }
+    .portrait-wrap { float: none; display: block; margin: 10px auto; }
+  }
+</style>
+</head>
+<body>
+
+<div id="window">
+  <div class="inner">
+    <div id="lang">
+      <a href="en.html">🇺🇸 English</a>
+    </div>
+
+    <div id="banner">
+      <h1>AWUAGREIUS &#8226; (Rei)</h1>
+      <div class="sub">UTAU音源 &#8226; キャラクタープロフィール &#8226; ダウンロード</div>
+    </div>
+
+    <p style="text-align:center; font-size:12px; color:#666;">
+      <span class="badge">NEW</span> 最終更新: 2026年12月10日 00:00 JST
+    </p>
+
+    <div class="marquee-wrap">
+      <marquee scrollamount="6">&#9733; AWUAGREIUS (Rei) 公式配布ページへようこそ &#9733; 音源: モノピッチ CVVC (C4収録) &#8226; サクサクしたビットクラッシュ調 &#8226; CV: 犬飼ショウ &#8226; 開発: よるねこP &#8226; イラスト: @atsuku_naru &#8226; ダウンロード前に利用規約をお読みください &#9733;</marquee>
+    </div>
+
+    <div id="nav">
+      <button onclick="location.href='#home'">ホーム</button>
+      <button onclick="location.href='#profile'">プロフィール</button>
+      <button onclick="location.href='#spec'">音源仕様</button>
+      <button onclick="location.href='#download'">ダウンロード</button>
+      <button onclick="location.href='#terms'">利用規約</button>
+      <button onclick="location.href='#history'">更新履歴</button>
+      <button onclick="location.href='#faq'">FAQ</button>
+      <button onclick="location.href='#gallery'">ギャラリー</button>
+      <button onclick="location.href='#links'">リンク</button>
+      <button onclick="location.href='#contact'">連絡先</button>
+    </div>
+
+    <!-- ホーム -->
+    <section id="home">
+      <h2>ようこそ &#9733; <span class="badge">NEW</span></h2>
+      <p>
+        こちらは<b>AWUAGREIUS (Rei)</b> の公式配布ページです。このUTAU音源は<b>よるねこP</b> が制作・管理しています。
+        ダウンロード・利用の前に、必ず<a href="#terms">利用規約</a>をお読みください。
+      </p>
+      <div class="box">
+        <b>Awuagreius (Rei)</b> &mdash; UTAU音源<br>
+        音声提供者 (CV): <b>犬飼ショウ (Shou Inukai)</b><br>
+        開発・管理: <b>よるねこP (yoruneko)</b><br>
+        oto.ini設定: <b>@rucowz</b><br>
+        公式イラスト: <b>@atsuku_naru</b><br>
+        音源種別 / 形式: <b>モノピッチ CVVC</b> (C4収録), 44.1 kHz / 16-bit モノラル PCM WAV<br>
+        声質・特徴: <b>サクサクしたビットクラッシュ調の質感</b><br>
+        推奨リサンプラー: UTAU標準リサンプラー (resampler.exe), hifisampler<br>
+        適正音域: <b>D3 - D5</b> (C4収録)<br>
+        性別 / 代名詞: <b>男性 / he/him</b> &nbsp;|&nbsp; 年齢: <b>設定なし</b> &nbsp;|&nbsp; 身長: <b>約215.9 cm (7'1")</b><br>
+        キャラクターアイテム / モチーフ: <b>ブルーベリーロリポップ / &#128058;</b><br>
+        最終更新: <b>2026年12月10日 00:00 JST</b>
+      </div>
+    </section>
+
+    <!-- プロフィール -->
+    <section id="profile">
+      <h2>キャラクタープロフィール</h2>
+      <div class="portrait-wrap">
+        <img src="portrait.png" alt="Awuagreius (Rei)">
+        <div class="cap">公式イラスト: @atsuku_naru</div>
+      </div>
+      <table class="spec">
+        <tr><td class="k">名前</td><td>Awuagreius (愛称: Rei)</td></tr>
+        <tr><td class="k">音声提供者 (CV)</td><td>犬飼ショウ (Shou Inukai)</td></tr>
+        <tr><td class="k">開発・管理</td><td>よるねこP (yoruneko)</td></tr>
+        <tr><td class="k">oto.ini設定</td><td>@rucowz (twitter/x)</td></tr>
+        <tr><td class="k">公式キャラクターイラスト</td><td>@atsuku_naru (twitter/x)</td></tr>
+        <tr><td class="k">音源種別 / 形式</td><td>モノピッチ CVVC (C4収録), 44.1 kHz / 16-bit モノラル PCM WAV</td></tr>
+        <tr><td class="k">声質・特徴</td><td>サクサクしたビットクラッシュ調の質感</td></tr>
+        <tr><td class="k">推奨リサンプラー</td><td>UTAU標準リサンプラー (resampler.exe), hifisampler</td></tr>
+        <tr><td class="k">適正音域</td><td>D3 - D5 (C4収録)</td></tr>
+        <tr><td class="k">性別 / 代名詞</td><td>男性 / he/him</td></tr>
+        <tr><td class="k">年齢</td><td>設定なし</td></tr>
+        <tr><td class="k">身長</td><td>約215.9 cm (7'1")</td></tr>
+        <tr><td class="k">キャラクターアイテム / モチーフ</td><td>ブルーベリーロリポップ / &#128058;</td></tr>
+        <tr><td class="k">性格・設定メモ</td><td>デジタル上で生み出され、少しずつ音声を生成することを学んでいる存在。ただし低品質なビットクラッシュ出力の状態から抜け出せず、設定上の開発者たちも原因の特定・解決方法をまだ突き止められていない。（設定は現在も構築中）</td></tr>
+        <tr><td class="k">最終更新日</td><td>2026年12月10日 00:00 JST</td></tr>
+      </table>
+    </section>
+
+    <!-- 音源仕様 -->
+    <section id="spec">
+      <h2>音源仕様</h2>
+      <p>UTAU / OpenUTAU 利用者向けの技術詳細です。</p>
+      <table class="spec">
+        <tr><td class="k">対応エンジン</td><td>UTAU, OpenUTAU (UTAU形式互換)</td></tr>
+        <tr><td class="k">収録ピッチ</td><td>C4 (モノピッチ)</td></tr>
+        <tr><td class="k">形式</td><td>CVVC</td></tr>
+        <tr><td class="k">サンプルレート / ビット深度</td><td>44.1 kHz / 16-bit モノラル PCM WAV</td></tr>
+        <tr><td class="k">質感</td><td>サクサク / ビットクラッシュ</td></tr>
+        <tr><td class="k">適正音域</td><td>D3 - D5</td></tr>
+        <tr><td class="k">リサンプラー</td><td>resampler.exe (標準), hifisampler</td></tr>
+        <tr><td class="k">同梱ファイル</td><td>.wav サンプル, oto.ini, character.txt, readme</td></tr>
+      </table>
+      <div class="box">
+        <p style="font-size:12px;"><b>ヒント:</b> 声がサクサクしすぎる場合は、音量を下げるか hifisampler を使ってみてください。ビットクラッシュ調は意図的なものです！</p>
+      </div>
+    </section>
+
+    <!-- ダウンロード -->
+    <section id="download">
+      <h2>ダウンロード &#8659;</h2>
+      <p>
+        Awuagreius (Rei) UTAU音源のダウンロード・インストール・利用、また関連キャラクターの表現を行うことで、<a href="#terms">利用規約</a>に同意したものとみなします。
+      </p>
+      <div class="box">
+        <p style="text-align:center;">
+          <a class="dlbtn" href="Awuagreius%20CVVC.zip" download>AWUAGREIUS (Rei) 音源をダウンロード</a>
+        </p>
+        <p>
+          <b>ファイル:</b> awuagreius_rei_voicebank.zip &nbsp;|&nbsp;
+          <b>形式:</b> UTAU音源 (.wav + oto.ini + キャラクターファイル) &nbsp;|&nbsp;
+          <b>ミラー:</b> 公式サイトのみ
+        </p>
+        <p style="color:#800; font-size:12px;">
+          &#9888; 音源アーカイブ本体、個別の.wavファイル、公式イラスト単体ファイルの再アップロード・再配布は禁止です。代わりにこのページへのリンクをお願いします。
+        </p>
+      </div>
+      <p style="font-size:12px; color:#555;">&#10004; 音源ファイルは現在配布中です。</p>
+    </section>
+
+    <!-- 利用規約 -->
+    <section id="terms">
+      <h2>利用規約 &#9888;</h2>
+      <p>
+        Awuagreius (Rei) UTAU音源のダウンロード・インストール・利用、また関連キャラクターの表現を行う時点で、以下の利用規約に同意したものとみなされます。
+      </p>
+
+      <h3>1. クレジット表記</h3>
+      <ul>
+        <li><b>必須クレジット:</b> 本音源またはキャラクターを使用した音声・動画・イラスト等を公開する際は、必ず「Awuagreius（またはRei）」および「CV: 犬飼ショウ」をクレジットしてください。（例：「歌唱: Awuagreius (CV. 犬飼ショウ)」）</li>
+        <li><b>公式イラストクレジット:</b> 公式キャラクターイラストを使用する場合は、イラスト制作者として「@atsuku_naru」も必ずクレジットしてください。</li>
+        <li><b>その他クレジット:</b> 制作者「よるねこP」や原音設定担当「@rucowz」へのクレジット表記も励行します。改変したoto.iniの共有許可を得た場合や、本の原音設定をベースとした派生設定を公開する場合は、必須でクレジット表記を行ってください。</li>
+      </ul>
+
+      <h3>2. 許可される利用・創作の自由</h3>
+      <ul>
+        <li><b>二次創作:</b> 非営利目的のカバー曲、オリジナル楽曲、UST/VSQx/SVP等の配布・公開、ファンアートの制作・投稿は自由に行えます。</li>
+        <li><b>音声加工・多言語調声:</b> ピッチシフト、フォルマントシフト、ビットクラッシュ、調声、その他一般的な音声加工はすべて許可します。音素の工夫やカスタムアリヤス設定などを用いて、英語・タガログ語・スペイン語などの他言語で歌唱させる調声も許可します。</li>
+        <li><b>対応エンジン・他エンジンへの移植:</b> UTAU、OpenUtau、その他UTAU互換の歌唱合成ソフトでの利用、および個人利用の範囲でのoto.ini・frqファイルの編集・生成は自由です。修正・改変したoto.iniファイルを公開共有することは自動許可ではありません。事前に必ず「@rucowz」へ直接許可を取り、許可を得た上でクレジット表記を行ってください（oto.iniの共有可否については「よるねこP」へ連絡する必要はありません）。他エンジンへの移植（非AI系の歌唱合成エンジン：DeepVocal、NIAOniaoなど）で公開・配布したい場合は、事前に必ず「よるねこP」へご相談ください。</li>
+        <li><b>別衣装、性転換、パラレル設定 (AU):</b> Awuagreius (Rei) の別衣装レンジ、性転換、パラレル設定での創作は許可しますが、公式キャラクター本体の設定・人格とは完全に区別して扱い、独立した別IPとして主張しないでください。</li>
+        <li><b>カプリング・夢創作:</b> 他キャラクター、UTAU/VOCALOID、オリジナルキャラクター(OC)、夢向け・自己投影表現との組み合わせ（カプリング等）、すべてのめぐり取り・ファンコミュニティ内での言動が節度と礼儀を保ったものである限り許可します。</li>
+        <li><b>公式イラストの利用:</b> 「@atsuku_naru」によるイラストは、必ずクレジット表記を行った上で、Awuagreius (Rei) に関するカバー動画・作品・告知投稿等に使用できます。動画編集に伴う軽微なトリミングや色調補正は可能です。</li>
+      </ul>
+
+      <h3>3. 年齢制限・センシティブ表現 (NSFW / R-18 / グロ表現)</h3>
+      <ul>
+        <li>フィクションのキャラクターとしての Awuagreius (Rei) を対象としたR-18、性的表現、ダーク表現、ホラー・グロ表現は、以下の条件を満たす場合に限り許可します。</li>
+        <li><b>タグ付けと年齢制限:</b> 投稿先プラットフォームの規約に従い、適切なタグ付け（NSFW / R-18 / R-18G等）や年齢制限設定を必ず行ってください。</li>
+        <li><b>実在人物との分離:</b> 表現内容は、実在の音声提供者（犬飼ショウ）、制作者（よるねこP）、および関係者（@rucowz、@atsuku_naru）と厳密に分離してください。センシティブ表現や過激な表現を実在の人物と結びつける行為は絶対におやめください。</li>
+        <li><b>公式イラストの改変・加筆制限:</b> R-18・NSFW表現を目的として「@atsuku_naru」のイラストを直接改変・加筆・トレースすることは、本人の明示的な許可がない限り禁止します。ご自身で描かれたイラストや、別途依頼したイラストをご使用ください。</li>
+      </ul>
+
+      <h3>4. 禁止事項</h3>
+      <ul>
+        <li><b>政治・思想・宗教利用:</b> 政治活動・選挙運動、特定の政治的主張めぐりの補助、政党の支持・批判・風刺、プロパガンダ、思想・宗教の宣伝や勧誘を目的とした音源・公式イラスト・キャラクターの使用は一切禁止します。</li>
+        <li><b>AI・機械学習への利用:</b> 「@atsuku_naru」のイラストを画像生成AI・機械学習モデルの学習、ファインチューニング、データセット作成のために使用することは、いかなる場合も厳禁（絶対不可）です。生WAVデータや歌唱出力を、その他すべてのAI音声・音声合成・音楽生成プラットフォーム（Kits.AI、Suno、Udio、TTS・音声クローンサービス、商用・クラウド型AIツール等）の学習・ファインチューニング・入力に利用することは厳禁（絶対不可）です。RVC、SVC、DiffSinger 向けのモデル学習・ファインチューニングについては、原則「不可」を基本としつつ、事前に目的や運用方法について明確な説明と完全な透明性を提示いただいた場合に限り、検討の余地を設けます（ただし、検討した場合でも不許可となる可能性が高い点をご了承ください）。</li>
+        <li><b>再アップロード・再配布:</b> 音源アーカイブ本体、個別のWAVファイル、また公式イラスト単体ファイルをそのまま再アップロード・再配布することは禁止します。配布する際は、必ず公式配布ページへのリンクをご利用ください。</li>
+        <li><b>自作発言・権利詐称:</b> 音声サンプル、oto.ini設定、公式イラスト、キャラクターデザインを、ご自身の著作物・創作物であると偽る行為を禁止します。</li>
+        <li><b>公序良俗違反・有害行為:</b> ヘイトスピーチ、嫌がらせ、名誉毀損、その他日本国内外の法令や公序良俗に反する目的での使用を禁止します。</li>
+      </ul>
+
+      <h3>5. 商用利用</h3>
+      <ul>
+        <li>商用または収益化を伴う利用（デジタル音楽配信：Spotify、Apple Music、Bandcamp等、収益化された動画・配信、グッズ制作・販売、有償依頼での使用、商用ゲーム、企業案件など）を行う場合、事前に「よるねこP」および「犬飼ショウ」の両者から、書面（またはそれに準ずる確実なテキスト形式）による許諾を得る必要があります（公式イラストを商用利用する場合は「@atsuku_naru」の許諾も必要です）。</li>
+        <li>商用・収益化を伴う作品を公開・配信する前に、企画概要や用途範囲の詳細を添えて「よるねこP」までご連絡ください。</li>
+      </ul>
+
+      <h3>6. 免責事項・責任制限</h3>
+      <ul>
+        <li><b>無保証:</b> 本音源および関連素材は「現状有姿（as-is）」で提供されるものであり、いかなる明示的・黙示的保証も行いません。</li>
+        <li><b>責任の制限:</b> 本音源・素材・キャラクターの利用に起因して発生するいかなる損害、トラブル、権利侵害等についても、「よるねこP」「犬飼ショウ」「@rucowz」「@atsuku_naru」は一切の責任を負いません。</li>
+        <li><b>規約の変更:</b> 本利用規約は、事前の予告なく変更される場合があります。ご利用の際は常に公式配布ページに掲載されている最新版をご確認ください。</li>
+      </ul>
+
+      <div class="box">
+        <p style="font-size:12px; color:#800;">
+          &#9888; 本利用規約は日本語版が正式版として優先します。英語版も参考として掲載していますが、解釈に相違がある場合は日本語版が優先されます。
+          ご不明な点は「よるねこP」までお問い合わせください。
+        </p>
+      </div>
+    </section>
+
+    <!-- 更新履歴 -->
+    <section id="history">
+      <h2>更新履歴</h2>
+      <table class="history">
+        <tr><td class="date">2026/12/10</td><td>公開リリース！ 音源ファイル (Awuagreius CVVC.zip) の配布を開始。</td></tr>
+        <tr><td class="date">2026/11/24</td><td>公式配布ページ公開。音源プロフィール・利用規約掲載。</td></tr>
+        <tr><td class="date">2026/11/24</td><td>キャラクター紹介・音源仕様・ダウンロード・連絡先情報を追加。</td></tr>
+        <tr><td class="date">近日公開</td><td>ファンギャラリー、リンクバナー (88x31)。</td></tr>
+      </table>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>よくある質問</h2>
+      <div class="faq-q">Q. この音源を商用曲で使えますか？</div>
+      <div class="faq-a">A. 商用利用には事前に「よるねこP」と「犬飼ショウ」（公式イラスト使用時は「@atsuku_naru」も）の書面による許諾が必要です。まずご連絡ください。</div>
+      <div class="faq-q">Q. 改変したoto.iniを共有できますか？</div>
+      <div class="faq-a">A. 改変したoto.iniの公開共有は自動許可ではありません。事前に「@rucowz」へ直接許可を取り、許可を得た上でクレジット表記を行ってください。</div>
+      <div class="faq-q">Q. DeepVocal / NIAOniao 等の他エンジンに移植できますか？</div>
+      <div class="faq-a">A. 他エンジンへの移植は、公開・配布の前に必ず「よるねこP」へご相談ください。</div>
+      <div class="faq-q">Q. サンプルを使ってAIモデルを学習できますか？</div>
+      <div class="faq-a">A. できません。生WAVサンプルや歌唱出力音声をAI音声・音楽プラットフォームの学習に利用することは厳禁です。</div>
+      <div class="faq-q">Q. R-18表現は許可されていますか？</div>
+      <div class="faq-a">A. はい、フィクションキャラクターとしてのみ許可されています。適切なタグ付け・年齢制限、実在人物との分離を守ってください。公式イラストをNSFW用に改変する場合は事前許可が必要です。</div>
+    </section>
+
+    <!-- ギャラリー -->
+    <section id="gallery">
+      <h2>ギャラリー</h2>
+      <div class="portrait-wrap" style="float:none; margin:10px auto;">
+        <img src="portrait.png" alt="Awuagreius (Rei)">
+        <div class="cap">公式キャラクターイラスト: @atsuku_naru</div>
+      </div>
+      <p style="text-align:center; font-size:12px; color:#666;">
+        ファンアート、カバー、デモ音源を大歓迎！公開時は「Awuagreius (CV. 犬飼ショウ)」と公式イラストの「@atsuku_naru」のクレジットをお願いします。
+      </p>
+      <p style="font-size:12px; color:#555;">&#9998; <span class="uc">工事中</span> - ファンギャラリーは近日公開予定。</p>
+    </section>
+
+    <!-- リンク -->
+    <section id="links">
+      <h2>リンク</h2>
+      <ul>
+        <li>UTAU 公式&#160;&#8594; <a href="https://utau2008.xrea.jp/" target="_blank" rel="noopener">utau2008.xrea.jp</a></li>
+        <li>OpenUTAU&#160;&#8594; <a href="https://openutau.com/" target="_blank" rel="noopener">openutau.com</a></li>
+        <li>開発者 (よるねこP)&#160;&#8594; Discord: yorunekochannel</li>
+        <li>oto.ini設定担当&#160;&#8594; @rucowz (X / Twitter)</li>
+        <li>公式イラスト&#160;&#8594; @atsuku_naru (X / Twitter)</li>
+      </ul>
+      <div class="links-row">
+        <span class="banner88"><img src="portrait.png" width="88" height="31" alt="link"></span>
+        <span class="banner88"><img src="portrait.png" width="88" height="31" alt="link"></span>
+        <span class="banner88"><img src="portrait.png" width="88" height="31" alt="link"></span>
+      </div>
+      <p style="font-size:12px; color:#666;">相互リンク歓迎！当サイトの88x31バナーを設置のうえ、ご連絡ください。</p>
+    </section>
+
+    <!-- 連絡先 -->
+    <section id="contact">
+      <h2>連絡先</h2>
+      <ul>
+        <li><b>一般・商用・移植に関するお問い合わせ:</b> よるねこP<br>
+            &#9993; hello.yoruneko@proton.me &nbsp;|&nbsp; Discord: yorunekochannel</li>
+        <li><b>oto.ini共有許可:</b> @rucowz (X / Twitter にて直接ご連絡ください)</li>
+      </ul>
+      <div class="box">
+        <p>商用利用や他エンジンへの移植をご希望の場合、企画概要を添えて「よるねこP」までご連絡ください。</p>
+      </div>
+    </section>
+
+    <div id="footer">
+      <p>&#169; 2026 よるねこP / Awuagreius (Rei) プロジェクト. All rights reserved.</p>
+      <p>最終更新: 2026年12月10日</p>
+      <p class="bestview">Netscape Navigator / Internet Explorer 推奨 &#8226; 幅780px推奨 &#8226; 外部リソース不使用</p>
+    </div>
+
+  </div>
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AWUAGREIUS (Rei) &#8226; Voicebank Download</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: #c9d6e8;
+    background-image:
+      radial-gradient(#a9b8d0 1.2px, transparent 1.2px),
+      repeating-linear-gradient(transparent, transparent 19px, #b7c6de 20px);
+    background-size: 20px 20px, 20px 20px;
+    color: #000;
+    font-family: "MS PGothic", "MS Gothic", "ヒラギノ角ゴ Pro W3", "Osaka", "MS UI Gothic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  a { color: #0000ee; text-decoration: underline; }
+  a:visited { color: #551a8b; }
+  a img { border: 0; }
+
+  #window {
+    width: 780px;
+    margin: 22px auto 0 auto;
+    background: #fff;
+    border: 4px outset #c0c0c0;
+    box-shadow: 6px 6px 0 #9aa7b8;
+    padding: 3px;
+    position: relative;
+  }
+  #window.inner {
+    border: 2px inset #fff;
+    padding: 18px 22px 26px 22px;
+  }
+
+  #lang {
+    position: absolute; top: 8px; right: 12px; font-size: 12px;
+    text-align: right;
+  }
+  #lang a { color: #a00; font-weight: bold; text-decoration: none; border: 1px solid #a00; padding: 1px 5px; }
+  #lang a:hover { background: #a00; color: #fff; }
+
+  #banner {
+    background: #004080;
+    color: #fff;
+    padding: 16px 20px;
+    border-bottom: 4px double #fff;
+    text-align: center;
+  }
+  #banner h1 {
+    margin: 0; font-size: 26px; letter-spacing: 3px; font-weight: bold;
+    text-shadow: 1px 1px 0 #000;
+  }
+  #banner .sub {
+    margin-top: 8px; font-size: 13px; color: #cfdff0;
+  }
+
+  .new { color: #a00; font-weight: bold; font-size: 12px; margin-left: 6px; }
+
+  .marquee-wrap {
+    background: #ffeedd;
+    border: 2px outset #f5e8c0;
+    margin: 12px 0 10px 0;
+    overflow: hidden;
+  }
+  marquee { font-size: 13px; color: #800000; padding: 5px 0; letter-spacing: 1px; }
+
+  #nav {
+    margin: 10px 0 16px 0;
+    text-align: center;
+    border: 1px solid #999;
+    background: #e8e8e8;
+    padding: 6px 0;
+  }
+  #nav button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    background: #e0e0e0;
+    border: 2px outset #c0c0c0;
+    color: #000;
+    padding: 5px 16px;
+    margin: 0 5px;
+    cursor: pointer;
+  }
+  #nav button:active { border-style: inset; }
+
+  section { margin-bottom: 24px; }
+  h2 {
+    font-size: 17px; border-bottom: 3px double #000080;
+    color: #000080; padding-bottom: 3px; margin: 0 0 12px 0;
+    letter-spacing: 1px;
+  }
+  h3 { font-size: 14px; margin: 16px 0 7px 0; color: #000; border-left: 4px solid #000080; padding-left: 6px; }
+  p { margin: 7px 0; }
+  ul { margin: 7px 0 7px 24px; padding: 0; }
+  li { margin: 4px 0; }
+
+  .box {
+    border: 2px outset #c0c0c0;
+    background: #f8f8f8;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .box:active { border-style: inset; }
+
+  .dlbtn {
+    display: inline-block;
+    font-family: inherit; font-size: 17px; font-weight: bold;
+    background: #e0e0e0; border: 3px outset #c0c0c0; color: #000;
+    padding: 12px 30px; margin: 10px 0; cursor: pointer;
+    text-decoration: none;
+  }
+  .dlbtn:active { border-style: inset; padding-top: 15px; padding-bottom: 9px; }
+
+  table.spec { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  table.spec td {
+    border: 1px solid #666; padding: 5px 9px; font-size: 14px;
+  }
+  table.spec td.k { background: #e8e8e8; font-weight: bold; width: 30%; white-space: nowrap; vertical-align: top; }
+
+  .portrait-wrap { float: right; margin: 0 0 14px 16px; border: 2px outset #c0c0c0; background: #fff; padding: 5px; text-align: center; }
+  .portrait-wrap img { display: block; max-width: 200px; border: 1px solid #999; margin-bottom: 4px; }
+  .cap { font-size: 11px; margin-top: 4px; color: #333; }
+
+  .badge { font-size: 11px; font-weight: bold; color: #a00; margin-left: 6px; }
+  .uc {
+    display: inline-block; border: 2px dashed #a00; color: #a00;
+    padding: 2px 8px; font-size: 12px; font-weight: bold; margin-left: 8px;
+    animation: blink 1.2s infinite alternate;
+  }
+  @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+
+  table.history { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  table.history td { border: 1px solid #999; padding: 5px 10px; }
+  table.history td.date { background: #f0f0f0; font-weight: bold; width: 22%; white-space: nowrap; }
+
+  .faq-q { font-weight: bold; color: #000080; margin-top: 10px; }
+  .faq-a { margin-left: 20px; margin-bottom: 8px; }
+
+  .links-row { text-align: center; margin: 12px 0; }
+  .banner88 { border: 1px solid #999; margin: 4px; display: inline-block; vertical-align: top; }
+  .banner88 img { display: block; }
+
+  #footer {
+    margin-top: 28px; padding-top: 12px;
+    border-top: 2px solid #000; font-size: 11px; color: #333; text-align: center;
+  }
+  .bestview { font-size: 10px; color: #666; margin-top: 6px; }
+
+  @media (max-width: 800px) {
+    #window { width: 96%; margin: 12px auto; }
+    .portrait-wrap { float: none; display: block; margin: 10px auto; }
+  }
+</style>
+</head>
+<body>
+
+<div id="window">
+  <div class="inner">
+    <div id="lang">
+      <a href="index.html">🇯🇵 日本語</a>
+    </div>
+
+    <div id="banner">
+      <h1>AWUAGREIUS &#8226; (Rei)</h1>
+      <div class="sub">UTAU Voicebank &#8226; Character Profile &#8226; Download</div>
+    </div>
+
+    <p style="text-align:center; font-size:12px; color:#666;">
+      <span class="badge">NEW</span> Last Updated: December 10, 2026 at 12:00am JST
+    </p>
+
+    <div class="marquee-wrap">
+      <marquee scrollamount="6">&#9733; Welcome to the official AWUAGREIUS (Rei) distribution page &#9733; Voicebank: Monopitch CVVC (recorded at C4) &#8226; Crunchy bitcrushed texture &#8226; CV: Inukai Shou &#8226; Dev: yorunekoP &#8226; Art: @atsuku_naru &#8226; Please read the Terms of Service before downloading &#9733;</marquee>
+    </div>
+
+    <div id="nav">
+      <button onclick="location.href='#home'">Home</button>
+      <button onclick="location.href='#profile'">Profile</button>
+      <button onclick="location.href='#spec'">Voice Spec</button>
+      <button onclick="location.href='#download'">Download</button>
+      <button onclick="location.href='#terms'">Terms of Service</button>
+      <button onclick="location.href='#history'">Update History</button>
+      <button onclick="location.href='#faq'">FAQ</button>
+      <button onclick="location.href='#gallery'">Gallery</button>
+      <button onclick="location.href='#links'">Links</button>
+      <button onclick="location.href='#contact'">Contact</button>
+    </div>
+
+    <!-- Home -->
+    <section id="home">
+      <h2>Welcome &#9733; <span class="badge">NEW</span></h2>
+      <p>
+        This is the official distribution page for <b>AWUAGREIUS (Rei)</b>, a UTAU voicebank
+        created and managed by <b>yorunekoP</b>.
+        Please read the <a href="#terms">Terms of Service</a> before downloading or using.
+      </p>
+      <div class="box">
+        <b>Awuagreius (Rei)</b> &mdash; UTAU Voicebank<br>
+        Voice Provider (CV): <b>犬飼ショウ (Shou Inukai)</b><br>
+        Developer / Manager: <b>よるねこP (yoruneko)</b><br>
+        oto.ini Configuration: <b>@rucowz</b><br>
+        Official Artwork: <b>@atsuku_naru</b><br>
+        Voicebank Type / Format: <b>Monopitch CVVC</b> (recorded at C4), 44.1 kHz / 16-bit Mono PCM WAV<br>
+        Voice Characteristics: <b>Crunchy, bitcrushed texture</b><br>
+        Recommended Resamplers: Default UTAU resampler (resampler.exe), hifisampler<br>
+        Optimal Pitch Range: <b>D3 - D5</b> (recorded at C4)<br>
+        Gender / Pronouns: <b>he/him</b> &nbsp;|&nbsp; Age: <b>No canon age</b> &nbsp;|&nbsp; Height: <b>~215.9 cm (7'1")</b><br>
+        Character Item / Motifs: <b>Blueberry lollipop / &#128058;</b><br>
+        Last Updated: <b>December 10, 2026 at 12:00am JST</b>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile">
+      <h2>Character Profile</h2>
+      <div class="portrait-wrap">
+        <img src="portrait.png" alt="Awuagreius (Rei)">
+        <div class="cap">Official artwork by @atsuku_naru</div>
+      </div>
+      <table class="spec">
+        <tr><td class="k">Name</td><td>Awuagreius (Nickname: Rei)</td></tr>
+        <tr><td class="k">Voice Provider (CV)</td><td>犬飼ショウ (Shou Inukai)</td></tr>
+        <tr><td class="k">Developer / Manager</td><td>よるねこP (yoruneko)</td></tr>
+        <tr><td class="k">oto.ini Configuration</td><td>@rucowz (twitter/x)</td></tr>
+        <tr><td class="k">Official Character Artwork</td><td>@atsuku_naru (twitter/x)</td></tr>
+        <tr><td class="k">Voicebank Type / Format</td><td>Monopitch CVVC (recorded at C4), 44.1 kHz / 16-bit Mono PCM WAV</td></tr>
+        <tr><td class="k">Voice Characteristics</td><td>Crunchy, bitcrushed texture</td></tr>
+        <tr><td class="k">Recommended Resamplers</td><td>Default UTAU resampler (resampler.exe), hifisampler</td></tr>
+        <tr><td class="k">Optimal Pitch Range</td><td>D3 - D5 (recorded at C4)</td></tr>
+        <tr><td class="k">Gender / Pronouns</td><td>he/him</td></tr>
+        <tr><td class="k">Age</td><td>No canon age</td></tr>
+        <tr><td class="k">Height</td><td>~215.9 cm (7'1")</td></tr>
+        <tr><td class="k">Character Item / Motifs</td><td>Blueberry lollipop / &#128058;</td></tr>
+        <tr><td class="k">Personality / Lore</td><td>Digitally created and slowly learning to produce voices, but stuck on a low-quality bitcrushed output that his in-lore developers still haven't figured out how to fix. (Lore is still evolving.)</td></tr>
+        <tr><td class="k">Last Updated</td><td>December 10, 2026 at 12:00am JST</td></tr>
+      </table>
+    </section>
+
+    <!-- Voice Spec -->
+    <section id="spec">
+      <h2>Voicebank Specs</h2>
+      <p>Technical details for UTAU / OpenUTAU users.</p>
+      <table class="spec">
+        <tr><td class="k">Engine</td><td>UTAU, OpenUTAU (UTAU-format compatible)</td></tr>
+        <tr><td class="k">Recording Pitch</td><td>C4 (Monopitch)</td></tr>
+        <tr><td class="k">Format</td><td>CVVC</td></tr>
+        <tr><td class="k">Sample Rate / Bit Depth</td><td>44.1 kHz / 16-bit Mono PCM WAV</td></tr>
+        <tr><td class="k">Texture</td><td>Crunchy, bitcrushed</td></tr>
+        <tr><td class="k">Optimal Range</td><td>D3 - D5</td></tr>
+        <tr><td class="k">Resampler</td><td>resampler.exe (default), hifisampler</td></tr>
+        <tr><td class="k">Files Included</td><td>.wav samples, oto.ini, character.txt, readme</td></tr>
+      </table>
+      <div class="box">
+        <p style="font-size:12px;"><b>Tip:</b> If the voice sounds too crunchy, try lowering the volume or using hifisampler for smoother results. The bitcrushed texture is intentional!</p>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <h2>Download &#8659;</h2>
+      <p>
+        By downloading, installing, or using the Awuagreius (Rei) UTAU voicebank or depicting
+        the associated character, you agree to the <a href="#terms">Terms of Service</a>.
+      </p>
+      <div class="box">
+        <p style="text-align:center;">
+          <a class="dlbtn" href="Awuagreius%20CVVC.zip" download>Download Awuagreius (Rei) Voicebank</a>
+        </p>
+        <p>
+          <b>File:</b> awuagreius_rei_voicebank.zip &nbsp;|&nbsp;
+          <b>Format:</b> UTAU voicebank (.wav + oto.ini + character files) &nbsp;|&nbsp;
+          <b>Mirror:</b> Official site only
+        </p>
+        <p style="color:#800; font-size:12px;">
+          &#9888; Redistribution of the raw voicebank archive, individual .wav samples, or standalone
+          official artwork files is prohibited. Please link back to this page instead.
+        </p>
+      </div>
+      <p style="font-size:12px; color:#555;">&#10004; Voicebank file is now available for download.</p>
+    </section>
+
+    <!-- Terms of Service -->
+    <section id="terms">
+      <h2>Terms of Service &#9888;</h2>
+      <p>
+        By downloading, installing, or using the Awuagreius (Rei) UTAU voicebank or depicting
+        the associated character, you agree to the following terms and conditions.
+      </p>
+
+      <h3>1. Credits &amp; Attribution</h3>
+      <ul>
+        <li><b>Required Credit:</b> Whenever you publish audio, video, or artwork featuring this voicebank or character, you must credit Awuagreius (or Rei) and CV: Inukai Shou (e.g., "Vocals: Awuagreius (CV. Inukai Shou)").</li>
+        <li><b>Official Artwork Credit:</b> If you use the official character illustration, you must also credit @atsuku_naru for the artwork.</li>
+        <li><b>Additional Credits:</b> Crediting よるねこP (developer) and @rucowz (oto.ini configuration) is appreciated, and required if you are granted permission to share modified oto.ini files or base derivative configurations on the original.</li>
+      </ul>
+
+      <h3>2. Permitted Uses &amp; Creative Freedom</h3>
+      <ul>
+        <li><b>Derivative Works:</b> You are free to create and publish non-commercial covers, original songs, UST/VSQx/SVP demonstrations, and fan art.</li>
+        <li><b>Audio Editing &amp; Multilingual Tuning:</b> Pitch shifting, formant shifting, bitcrushing, tuning, and general audio processing are allowed. Tuning Rei to sing in other languages (e.g., English, Tagalog, Spanish) via phonetic workarounds or custom aliases is permitted.</li>
+        <li><b>Engine Compatibility &amp; Porting:</b> You may use this voicebank in UTAU, OpenUtau, or any compatible UTAU-format synthesizer, and modify oto.ini or .frq files for personal use. Sharing modified oto.ini files publicly requires permission from @rucowz first. Cross-Engine Porting (e.g., DeepVocal, NIAOniao) requires consulting よるねこP first.</li>
+        <li><b>Alternate Designs, Genderbends &amp; AUs:</b> Allowed, provided it is kept completely separate from the official character's canon identity and not claimed as a separate IP.</li>
+        <li><b>Shipping &amp; Pairings:</b> Permitted, provided all interactions and fandom spaces remain civil and respectful.</li>
+        <li><b>Official Artwork Usage:</b> You may use the illustration by @atsuku_naru in covers, videos, and promotional posts with proper credit. Minor cropping or color grading for video editing is allowed.</li>
+      </ul>
+
+      <h3>3. Content Ratings (NSFW / R-18 / GORE)</h3>
+      <ul>
+        <li>R-18, sexually explicit, dark, and horror/gore themes are PERMITTED for the fictional character Awuagreius (Rei), subject to:</li>
+        <li><b>Tagging &amp; Age-Gating:</b> The work must be clearly tagged and age-gated according to the host platform's rules (e.g., NSFW / R-18 / R-18G).</li>
+        <li><b>Separation from Real Individuals:</b> Content must be strictly separated from the real-life voice provider (Inukai Shou), developer (よるねこP), and contributors (@rucowz, @atsuku_naru). Never associate explicit works with the real individuals behind the voicebank.</li>
+        <li><b>Official Artwork Restriction:</b> Do not directly edit or trace over @atsuku_naru's artwork to create NSFW/R-18 edits without explicit permission; use original or commissioned fan art instead.</li>
+      </ul>
+
+      <h3>4. Prohibited Uses (Strictly Forbidden)</h3>
+      <ul>
+        <li><b>Political &amp; Ideological Use:</b> Never use the voicebank, official artwork, or character for political campaigns, endorsements, propaganda, satire/commentary targeting real-world political figures or parties, or ideological/religious promotion.</li>
+        <li><b>AI &amp; Machine Learning Training:</b> Using @atsuku_naru's artwork to train AI/ML image models is strictly forbidden. Using raw .wav samples or rendered vocals to train AI voice/speech/generative music platforms (e.g., Kits.AI, Suno, Udio, TTS/voice cloning) is strictly forbidden. Training models for RVC, SVC, or DiffSinger defaults to no and is only eligible for consideration with a clear explanation and full transparency beforehand (approval still unlikely).</li>
+        <li><b>Redistribution:</b> Do NOT re-upload or redistribute the raw voicebank archive, individual .wav samples, or standalone official artwork files as-is. Link back to the official download page instead.</li>
+        <li><b>Claiming Ownership:</b> Do not claim the voice samples, oto.ini configuration, official artwork, or character design as your own creation.</li>
+        <li><b>Harmful or Illegal Content:</b> Do not use the voicebank or character for hate speech, harassment, defamation, or any content that violates local or international laws.</li>
+      </ul>
+
+      <h3>5. Commercial Use</h3>
+      <ul>
+        <li>Any commercial or monetized use (digital music distribution, monetized video/streaming revenue, merchandise, paid commissions, video games, corporate projects) requires prior written approval from よるねこP and Inukai Shou (as well as @atsuku_naru if the official artwork is used commercially).</li>
+        <li>Please contact よるねこP with full details about your project before releasing or monetizing any commercial work.</li>
+      </ul>
+
+      <h3>6. Disclaimer &amp; Liability</h3>
+      <ul>
+        <li><b>No Warranty:</b> This voicebank is provided "as-is" without warranties of any kind.</li>
+        <li><b>Limitation of Liability:</b> よるねこP, Inukai Shou, @rucowz, and @atsuku_naru assume no responsibility for any damages, disputes, or copyright issues resulting from use of this voicebank, its assets, or the character.</li>
+        <li><b>Revisions to Terms:</b> These terms are subject to change without prior notice. Always refer to the latest version on the official distribution page.</li>
+      </ul>
+
+      <div class="box">
+        <p style="font-size:12px; color:#800;">
+          &#9888; A Japanese version of the Terms of Service is the authoritative version. This English translation is provided for reference.
+          In case of discrepancy, the Japanese version prevails. Please contact よるねこP if you have questions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Update History -->
+    <section id="history">
+      <h2>Update History</h2>
+      <table class="history">
+        <tr><td class="date">2026/12/10</td><td>Public release! Voicebank file (Awuagreius CVVC.zip) now available for download.</td></tr>
+        <tr><td class="date">2026/11/24</td><td>Official distribution page launched. Voicebank profile and Terms of Service published.</td></tr>
+        <tr><td class="date">2026/11/24</td><td>Added character profile, voice specs, download section, and contact information.</td></tr>
+        <tr><td class="date">Coming soon</td><td>Fan gallery, link-back banner (88x31).</td></tr>
+      </table>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-q">Q. Can I use this voicebank for commercial songs?</div>
+      <div class="faq-a">A. Commercial use requires prior written approval from よるねこP and Inukai Shou (and @atsuku_naru if using official artwork). Please contact us first.</div>
+      <div class="faq-q">Q. Can I share my modified oto.ini?</div>
+      <div class="faq-a">A. Sharing modified oto.ini files publicly requires permission from @rucowz first. Please contact them directly via X/Twitter.</div>
+      <div class="faq-q">Q. Can I port to DeepVocal / NIAOniao / other engines?</div>
+      <div class="faq-a">A. Cross-engine porting requires consulting よるねこP before public distribution.</div>
+      <div class="faq-q">Q. Can I train AI models with the samples?</div>
+      <div class="faq-a">A. No. Using raw .wav samples or rendered vocals to train AI voice/music platforms is strictly forbidden.</div>
+      <div class="faq-q">Q. Is R-18 content allowed?</div>
+      <div class="faq-a">A. Yes, for the fictional character only, with proper tagging/age-gating and separation from real individuals. Do not edit official artwork for NSFW without permission.</div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="portrait-wrap" style="float:none; margin:10px auto;">
+        <img src="portrait.png" alt="Awuagreius (Rei)">
+        <div class="cap">Official character artwork by @atsuku_naru</div>
+      </div>
+      <p style="text-align:center; font-size:12px; color:#666;">
+        Fan art, covers, and demos are welcome! Please credit Awuagreius (CV. Inukai Shou) and @atsuku_naru for official artwork.
+      </p>
+      <p style="font-size:12px; color:#555;">&#9998; <span class="uc">Under Construction</span> - Fan gallery coming soon.</p>
+    </section>
+
+    <!-- Links -->
+    <section id="links">
+      <h2>Links</h2>
+      <ul>
+        <li>UTAU Official&#160;&#8594; <a href="https://utau2008.xrea.jp/" target="_blank" rel="noopener">utau2008.xrea.jp</a></li>
+        <li>OpenUTAU&#160;&#8594; <a href="https://openutau.com/" target="_blank" rel="noopener">openutau.com</a></li>
+        <li>Developer (yorunekoP)&#160;&#8594; Discord: yorunekochannel</li>
+        <li>oto.ini Configuration&#160;&#8594; @rucowz (X / Twitter)</li>
+        <li>Official Artwork&#160;&#8594; @atsuku_naru (X / Twitter)</li>
+      </ul>
+      <div class="links-row">
+        <span class="banner88"><img src="portrait.png" width="88" height="31" alt="link"></span>
+        <span class="banner88"><img src="portrait.png" width="88" height="31" alt="link"></span>
+        <span class="banner88"><img src="portrait.png" width="88" height="31" alt="link"></span>
+      </div>
+      <p style="font-size:12px; color:#666;">Link exchange welcome! Please place our 88x31 banner on your site and let us know.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><b>General, Commercial &amp; Porting Inquiries:</b> よるねこP<br>
+            &#9993; hello.yoruneko@proton.me &nbsp;|&nbsp; Discord: yorunekochannel</li>
+        <li><b>oto.ini Sharing Permissions:</b> @rucowz (Contact directly via X / Twitter)</li>
+      </ul>
+      <div class="box">
+        <p>Before using commercially or porting to another engine, please contact よるねこP with full details about your project.</p>
+      </div>
+    </section>
+
+    <div id="footer">
+      <p>&#169; 2026 yorunekoP / Awuagreius (Rei) Project. All rights reserved.</p>
+      <p>Last updated: December 10, 2026</p>
+      <p class="bestview">Best viewed with Netscape Navigator / Internet Explorer &#8226; 780px width recommended &#8226; No external resources used</p>
+    </div>
+
+  </div>
+</div>
+
+
+
+</body>
+</html>
